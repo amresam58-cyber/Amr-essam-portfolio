@@ -15,7 +15,7 @@
       send: "Get my free ad review", sending: "Sending...", errReq: "Please add your name and a valid WhatsApp number.",
       thanksT: "You're in.", waNow: "Message Amr on WhatsApp now", vtag: "Amr Essam", vtag2: "Media buyer", reel: "Reel", watch: "Watch",
       "cta.book": "Book a free call", "cta.review": "Grow with us",
-      "mode.book": "Book a call", "mode.bookS": "1 click · 30 min", "mode.form": "Grow with us", "mode.formS": "5 quick questions",
+      "mode.book": "Book a call", "mode.bookS": "Confirm on WhatsApp · 30 min", "mode.form": "Grow with us", "mode.formS": "5 quick questions",
       today: "Today", tomorrow: "Tomorrow", noSlots: "No free times left this day. Try another day.", yourDetails: "Your details", pickFirst: "Pick a time above, then confirm.",
       confirm: "Confirm my call", booking: "Booking...", bookedT: "Your call is booked.", bookedP: "See you on WhatsApp,", addCal: "Add to Google Calendar", waConfirm: "Confirm on WhatsApp", min: "min", soon: "Coming soon"
     },
@@ -35,7 +35,7 @@
       thanksT: "وصلنا طلبك.", waNow: "كلّم عمرو على واتساب دلوقتي", vtag: "عمرو عصام", vtag2: "ميديا باير", reel: "ريل", watch: "اتفرج",
       "foot.role": "Senior Performance Marketer · Meta · TikTok · Snapchat · إيميل · SMS",
       "cta.book": "احجز مكالمة مجانية", "cta.review": "اكبر معانا",
-      "mode.book": "احجز مكالمة", "mode.bookS": "ضغطة واحدة · 30 دقيقة", "mode.form": "اكبر معانا", "mode.formS": "5 أسئلة سريعة",
+      "mode.book": "احجز مكالمة", "mode.bookS": "أكّد على واتساب · 30 دقيقة", "mode.form": "اكبر معانا", "mode.formS": "5 أسئلة سريعة",
       today: "النهارده", tomorrow: "بكرة", noSlots: "مفيش مواعيد فاضية اليوم ده. جرّب يوم تاني.", yourDetails: "بياناتك", pickFirst: "اختار معاد من فوق وبعدين أكّد.",
       confirm: "أكّد المكالمة", booking: "بيتحجز...", bookedT: "مكالمتك اتحجزت.", bookedP: "عمرو هيكلمك على واتساب يوم", addCal: "ضيفها لـ Google Calendar", waConfirm: "أكّد على واتساب", min: "دقيقة", soon: "قريبًا"
     }
@@ -404,7 +404,7 @@
     const ml = $("mLink");
     ml.hidden = !locked; $("lf").hidden = locked; $("modes").classList.toggle("locked-row", locked);
     /* in locked mode the two cards open external links: Book a call and Grow with us */
-    const EXT = { book: C.settings.bookUrl || "https://tr.ee/dJDzEQqKg4", form: C.settings.formUrl || "https://docs.google.com/forms/d/e/1FAIpQLScr4CMA6rhLU8jeeoFLez_bmQzhVBkxdCIHhNGhs96cb9db0A/viewform" };
+    const EXT = { book: waLink(L(C.settings.bookMsg || { en: "Hi Amr, I'd like to book a free call. Can we confirm a time?", ar: "أهلًا عمرو، عايز أحجز مكالمة مجانية. نأكد المعاد؟" })), form: C.settings.formUrl || "https://docs.google.com/forms/d/e/1FAIpQLScr4CMA6rhLU8jeeoFLez_bmQzhVBkxdCIHhNGhs96cb9db0A/viewform" };
     $("modes").querySelectorAll("button[data-m]").forEach(b => {
       const url = locked ? EXT[b.dataset.m] : "";
       b.disabled = locked && !url; b.classList.toggle("locked", locked && !url);
