@@ -31,11 +31,17 @@
   var el = document.getElementById("loader"), bar = document.getElementById("ldBar"), num = document.getElementById("ldNum");
   var p = 0, done = false, ready = false, winLoaded = false, t0 = Date.now();
   document.documentElement.classList.add("is-loading");
+  /* always open from the very top: no scroll restoration, no landing on a #section from a shared link */
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  try { if (location.hash && location.hash !== "#top") history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  function toTop() { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
+  toTop();
+  window.addEventListener("pageshow", toTop);
   function set(v) { bar.style.transform = "scaleX(" + v / 100 + ")"; num.textContent = Math.round(v); }
   function finish() {
     if (done) return; done = true;
     var wait = Math.max(0, 900 - (Date.now() - t0));
-    setTimeout(function () { set(100); setTimeout(function () { el.classList.add("out"); document.documentElement.classList.remove("is-loading"); setTimeout(function () { el.remove(); }, 700); }, 250); }, wait);
+    setTimeout(function () { set(100); setTimeout(function () { toTop(); el.classList.add("out"); document.documentElement.classList.remove("is-loading"); setTimeout(function () { el.remove(); }, 700); }, 250); }, wait);
   }
   (function tick() { if (done) return; p += (92 - p) * 0.06; set(p); setTimeout(tick, 40); })();
   function check() { if (ready && winLoaded) finish(); }
