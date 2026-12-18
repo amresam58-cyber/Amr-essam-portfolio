@@ -403,12 +403,17 @@
     const locked = LOCK();
     const ml = $("mLink");
     ml.hidden = !locked; $("lf").hidden = locked; $("modes").classList.toggle("locked-row", locked);
+    /* in locked mode the two cards open external links: Book a call and Grow with us */
+    const EXT = { book: C.settings.bookUrl || "https://tr.ee/dJDzEQqKg4", form: C.settings.formUrl || "https://docs.google.com/forms/d/e/1FAIpQLScr4CMA6rhLU8jeeoFLez_bmQzhVBkxdCIHhNGhs96cb9db0A/viewform" };
     $("modes").querySelectorAll("button[data-m]").forEach(b => {
-      b.disabled = locked; b.classList.toggle("locked", locked);
+      const url = locked ? EXT[b.dataset.m] : "";
+      b.disabled = locked && !url; b.classList.toggle("locked", locked && !url);
       const ico = b.querySelector(".m-ico"), em = b.querySelector("em");
       ico.dataset.orig = ico.dataset.orig || ico.textContent;
-      ico.textContent = locked ? "🔒" : ico.dataset.orig;
-      if (locked) em.textContent = T("soon");
+      ico.textContent = locked && !url ? "🔒" : ico.dataset.orig;
+      if (locked && !url) em.textContent = T("soon");
+      else em.textContent = T(b.dataset.m === "book" ? "mode.bookS" : "mode.formS");
+      b.dataset.ext = url || "";
     });
     if (locked) {
       ml.href = C.settings.linkUrl || "#";
@@ -424,7 +429,10 @@
     if (mode === "book") renderBook(); else renderStep();
   }
   function setMode(m) { if (m === mode && $("lfStage").firstElementChild) return; mode = m; $("lfStage").innerHTML = ""; AEStore.track("mode_" + m); renderLead(); }
-  $("modes").querySelectorAll("button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+  $("modes").querySelectorAll("button").forEach(b => b.onclick = () => {
+    if (b.dataset.ext) { AEStore.track("cta_" + b.dataset.m); window.open(b.dataset.ext, "_blank", "noopener"); return; }
+    setMode(b.dataset.m);
+  });
   /* any [data-goto] (hero buttons, service tiles) opens that tab and scrolls to the form */
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-goto]"); if (!a) return;

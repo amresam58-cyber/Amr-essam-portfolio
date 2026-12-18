@@ -11,6 +11,8 @@ window.AE_DEFAULT = {
     sections: { clients: false, campaign: true, cases: true, industries: true, method: true, reels: true },
     lockForms: true,
     linkUrl: "https://linktr.ee/amressam58",
+    bookUrl: "https://tr.ee/dJDzEQqKg4",
+    formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScr4CMA6rhLU8jeeoFLez_bmQzhVBkxdCIHhNGhs96cb9db0A/viewform",
     linkLabel: { en: "Let's work together", ar: "يلا نشتغل سوا" },
     linkLede: { en: "Everything you need to reach me, in one place.", ar: "كل طرق التواصل معايا في مكان واحد." },
     linkSub: { en: "Tap to reach me · Linktree", ar: "دوس وتواصل معايا · Linktree" },
