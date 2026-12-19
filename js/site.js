@@ -3,7 +3,7 @@
     en: {
       "nav.results": "Results", "nav.cases": "Case studies", "nav.reels": "Reels",
       "k.campaign": "Campaign highlight", "k.cases": "Case studies", "k.ind": "Industries", "k.method": "How I work", "k.reels": "On camera",
-      "cases.title": "Results In Action", "cases.lede": "Ranked from the biggest number down. Brand names stay private, the receipts don't.",
+      "cases.title": "Results In Action", "cases.lede": "The biggest and latest results first. Brand names stay private, the receipts don't.",
       "ind.title": "Different Markets. Same Obsession.", "method.title": "The Loop That Never Stops.", "reels.title": "Straight Talk On Ads.", "reels.lede": "All playing on mute. Tap the speaker for sound or expand to watch it big.",
       "lf.private": "Private. No spam.", "lf.fast": "Reply within 24h", "foot.role": "Senior Performance Marketer · Meta · TikTok · Snapchat · Email · SMS",
       "wa.online": "Online now", "wa.chat": "Chat on WhatsApp",
@@ -22,7 +22,7 @@
     ar: {
       "nav.results": "النتائج", "nav.cases": "دراسات حالة", "nav.reels": "الريلز",
       "k.campaign": "حملة مميزة", "k.cases": "دراسات حالة", "k.ind": "المجالات", "k.method": "طريقة الشغل", "k.reels": "قدام الكاميرا",
-      "cases.title": "النتائج على أرض الواقع", "cases.lede": "مرتبة من الرقم الأكبر للأصغر. أسماء البراندات سرية، الإثباتات لأ.",
+      "cases.title": "النتائج على أرض الواقع", "cases.lede": "أكبر وأحدث النتايج الأول. أسماء البراندات سرية، الإثباتات لأ.",
       "ind.title": "أسواق مختلفة. نفس الهوس.", "method.title": "الدايرة اللي مبتقفش.", "reels.title": "كلام صريح عن الإعلانات.", "reels.lede": "كلهم شغالين من غير صوت. دوس على السماعة للصوت أو كبّر عشان تتفرج.",
       "lf.private": "بياناتك سرية", "lf.fast": "رد خلال 24 ساعة", "foot.role": "Senior Performance Marketer · Meta Ads · TikTok Ads",
       "wa.online": "متاح دلوقتي", "wa.chat": "كلمني على واتساب",
@@ -149,12 +149,12 @@
       <article class="case rv">
         <div class="case-rank">${String(i + 1).padStart(2, "0")}</div>
         <div>
-          <span class="case-tag">${esc(L(c.tag))}</span>
+          <span class="case-tag">${esc(L(c.tag))}</span>${c.badge ? `<span class="case-badge">${esc(L(c.badge))}</span>` : ""}
           <h3>${esc(L(c.title))}</h3>
           <p>${esc(L(c.body))}</p>
           <div class="case-stats">${(c.stats || []).map(s => `<div><b>${esc(s.v)}</b><span>${esc(L(s.l))}</span></div>`).join("")}</div>
         </div>
-        ${c.img ? `<button class="proof" data-img="${esc(c.img)}"><img src="${esc(c.img)}" alt="Results screenshot" loading="lazy"><span>${T("receipt")}</span></button>` : ""}
+        ${c.img ? `<button class="proof" data-img="${esc(c.img)}"><img src="${esc(c.img)}" alt="Results screenshot" loading="lazy"><span>${c.receipt ? esc(L(c.receipt)) : T("receipt")}</span></button>` : ""}
       </article>`).join("");
     $("caseList").querySelectorAll(".proof").forEach(b => b.onclick = () => lightbox(`<img src="${b.dataset.img}" alt="">`));
   }

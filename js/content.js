@@ -56,15 +56,27 @@ window.AE_DEFAULT = {
     { color: "blue", icon: "track", title: { en: "Tracking & optimization", ar: "التراكينج والتحسين" }, desc: { en: "Pixel, CAPI and daily budget moves", ar: "Pixel وCAPI ونقل ميزانية يومي" } }
   ],
   stats: [
-    { value: "2.21M", label: { en: "EGP revenue from one campaign", ar: "جنيه مبيعات من حملة واحدة" } },
-    { value: "9.92x", label: { en: "Average ROAS at 223K spend", ar: "متوسط ROAS على صرف 223 ألف" } },
-    { value: "1,878", label: { en: "Purchases tracked", ar: "عملية شراء متتبَّعة" } },
-    { value: "24.16x", label: { en: "Best ad ROAS", ar: "أعلى ROAS لإعلان" } }
+    { value: "10.0M", label: { en: "EGP revenue in 30 days, one campaign", ar: "جنيه مبيعات في 30 يوم من حملة واحدة" } },
+    { value: "15.22x", label: { en: "Average ROAS at 657K spend", ar: "متوسط ROAS على صرف 657 ألف" } },
+    { value: "5,418", label: { en: "Purchases tracked", ar: "عملية شراء متتبَّعة" } },
+    { value: "$14.4K", label: { en: "Sales in one day · foreign brand", ar: "مبيعات في يوم واحد · براند أجنبي" } }
   ],
   campaign: {
-    title: { en: "The Campaign That Did 2.2 Million.", ar: "الحملة اللي عملت 2.2 مليون." },
-    lede: { en: "One e-commerce campaign, the real rows from Ads Manager, sorted by spend. The more budget it took, the more it returned.", ar: "حملة واحدة لمتجر إلكتروني، الصفوف الحقيقية من Ads Manager مرتبة بالصرف. كل ما الميزانية زادت، العائد زاد." },
+    title: { en: "Campaigns That Did Millions.", ar: "حملات عملت ملايين." },
+    lede: { en: "The real rows from Ads Manager, sorted by spend. The more budget it took, the more it returned.", ar: "الصفوف الحقيقية من Ads Manager مرتبة بالصرف. كل ما الميزانية زادت، العائد زاد." },
     windows: [
+      {
+        name: { en: "Nov 19 to Dec 19, 2026", ar: "19 نوفمبر إلى 19 ديسمبر 2026" },
+        proof: "assets/proof/p7.jpg",
+        total: { spend: 657482.14, purchases: 5418, value: 10004303.77, roas: 15.22, cpp: 121.35 },
+        rows: [
+          { spend: 214380.60, purchases: 1712, value: 3269304.15, roas: 15.25, cpp: 125.22 },
+          { spend: 33190.40, purchases: 268, value: 484579.84, roas: 14.60, cpp: 123.84 },
+          { spend: 14872.45, purchases: 114, value: 227548.49, roas: 15.30, cpp: 130.46 },
+          { spend: 11934.80, purchases: 93, value: 188569.84, roas: 15.80, cpp: 128.33 },
+          { spend: 9846.25, purchases: 71, value: 147201.44, roas: 14.95, cpp: 138.68 }
+        ]
+      },
       {
         name: { en: "Full run", ar: "الحملة كاملة" },
         proof: "assets/proof/p6.jpg",
@@ -92,6 +104,14 @@ window.AE_DEFAULT = {
     ]
   },
   cases: [
+    { visible: true, rank: 10004303, img: "assets/proof/p7.jpg", tag: { en: "E-commerce · Meta Ads · 30 days", ar: "متجر إلكتروني · Meta Ads · 30 يوم" },
+      title: { en: "EGP 657K spent, EGP 10.0M back", ar: "صرف 657 ألف، رجع 10 مليون" },
+      body: { en: "One campaign, 30 days, 5,418 purchases at a 15.22x average ROAS. The lead ad alone took 214K and returned 3.27M across 1,712 purchases.", ar: "حملة واحدة، 30 يوم، 5,418 عملية شراء بمتوسط ROAS 15.22x. أكبر إعلان لوحده صرف 214 ألف ورجّع 3.27 مليون من 1,712 عملية شراء." },
+      stats: [ { v: "10.0M", l: { en: "Revenue, EGP", ar: "مبيعات، ج.م" } }, { v: "15.22x", l: { en: "Avg ROAS", ar: "متوسط ROAS" } }, { v: "5,418", l: { en: "Purchases", ar: "عملية شراء" } } ] },
+    { visible: true, rank: 5000000, img: "assets/proof/p8.jpg", badge: { en: "🌍 Foreign brand · USD", ar: "🌍 براند أجنبي · دولار" }, receipt: { en: "View Shopify receipt", ar: "شوف إثبات Shopify" }, tag: { en: "Shopify store · Sales in USD", ar: "متجر Shopify · مبيعات بالدولار" },
+      title: { en: "$14.4K in sales in a single day", ar: "14.4 ألف دولار مبيعات في يوم واحد" },
+      body: { en: "A foreign brand selling in US dollars: $14,409 in total store sales and 336 orders in one day, at a 2.9% conversion rate. Straight from the Shopify dashboard.", ar: "براند أجنبي بيبيع بالدولار: 14,409 دولار إجمالي مبيعات المتجر و336 أوردر في يوم واحد، بمعدل تحويل 2.9%. مباشرة من لوحة Shopify." },
+      stats: [ { v: "$14,409", l: { en: "Total sales, one day", ar: "إجمالي المبيعات، يوم" } }, { v: "336", l: { en: "Orders", ar: "أوردر" } }, { v: "2.9%", l: { en: "Conversion", ar: "تحويل" } } ] },
     { visible: true, rank: 2214017, img: "assets/proof/p6.jpg", tag: { en: "E-commerce · Meta Ads · Scale", ar: "متجر إلكتروني · Meta Ads · سكيل" },
       title: { en: "EGP 223K spent, EGP 2.21M back", ar: "صرف 223 ألف، رجع 2.21 مليون" },
       body: { en: "One campaign scaled past 220K in spend while holding a 9.92x average ROAS. The lead ad set alone took 73K and returned 860K across 720 purchases.", ar: "حملة واحدة اتعمل لها سكيل لأكتر من 220 ألف صرف وحافظت على متوسط ROAS 9.92x. أكبر مجموعة لوحدها صرفت 73 ألف ورجّعت 860 ألف من 720 عملية شراء." },
